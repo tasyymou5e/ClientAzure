@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azure Build Wizards</title>
+<meta name="claude:search" content="A set of six step-by-step wizards for building a HIPAA-aligned Azure healthcare platform: landing zone and hybrid network, IaC with CI/CD pipelines, security controls, backup and disaster recovery, Epic workload migration, and runbooks with support handoff. A home page connects to an Azure tenant (Entra sign-in with tenant and client ID, or a pasted access token), reads existing networks, gateways, VMs and subscriptions read-only, and pre-fills the wizards; each wizard explains what it does and which answers came from Azure. Each wizard collects answers in a form and generates Terraform, Bicep, pipeline YAML, PowerShell scripts and Markdown runbooks live beside it. It looks like an operations console with a steel side rail and a dark code panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 14 4h6L10 26z" fill="#fff"/><path d="M15 26 21 12l7 14z" fill="#e8251a"/></svg><span>Azure Build Wizards</span></div>
+  <p class="sub">Healthcare platform: landing zone to Epic cutover. Sample answers for a fictional health system are pre-filled.</p>
+  <div class="hacts"><button type="button" class="btn dark" id="import">Import answers</button><button type="button" class="btn dark" id="export">Export answers</button></div>
+</header>
+<div class="app">
+  <nav class="rail" id="rail" aria-label="Wizards"></nav>
+  <main class="home" id="home" hidden></main>
+  <main class="work">
+    <section class="form" id="form" aria-live="polite"></section>
+    <section class="out" id="out" aria-label="Generated files"></section>
+  </main>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <h2 id="dlg-title">Export answers</h2>
+  <p id="dlg-msg"></p>
+  <label class="sr" for="dlg-text">Answers JSON</label>
+  <textarea id="dlg-text" rows="14" spellcheck="false"></textarea>
+  <div class="nav"><button type="button" class="btn" id="dlg-copy">Copy</button><span class="grow"></span><button type="button" class="btn" id="dlg-close">Close</button><button type="button" class="btn primary" id="dlg-apply">Import</button></div>
+</dialog>
+<script src="js/util.js"></script>
+<script src="js/azure.js"></script>
+<script src="js/wizards/landing-zone.js"></script>
+<script src="js/wizards/iac-pipeline.js"></script>
+<script src="js/wizards/security.js"></script>
+<script src="js/wizards/resilience.js"></script>
+<script src="js/wizards/epic.js"></script>
+<script src="js/wizards/handoff.js"></script>
+<script src="js/cost.js"></script>
+<script src="js/cleanup.js"></script>
+<script src="js/home.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>

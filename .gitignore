@@ -1,0 +1,11 @@
+# Test artifacts
+*.zip
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Terraform working files (if generated output is saved here)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
