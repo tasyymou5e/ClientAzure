@@ -198,8 +198,10 @@
   function setVal(t) {
     const a = ans(cur);
     if (t.dataset.k) {
-      const f = fieldsOf(cur).find(x => x.id === t.dataset.k);
+      const f = fieldsOf(cur).find(x => x.id === t.dataset.k), prev = a[t.dataset.k];
       a[t.dataset.k] = f.type === 'toggle' ? t.checked : f.type === 'number' ? (t.value === '' ? '' : Number(t.value)) : t.value;
+      // onSet(a, prev) lets a field update other answers (e.g. swap table defaults); true = redraw the form
+      if (f.onSet && prev !== a[t.dataset.k] && f.onSet(a, prev)) { S.done[cur.id] = false; save(); form(); queueOut(); return; }
     } else if (t.dataset.m) {
       a[t.dataset.m] = [...document.querySelectorAll(`#f [data-m="${t.dataset.m}"]:checked`)].map(x => x.value);
     } else if (t.dataset.t) {
